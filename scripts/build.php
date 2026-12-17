@@ -258,6 +258,10 @@ foreach (array_keys($selected) as $path) {
     }
 
     write_out(out_file($outDir, $path), $html);
+    if (in_array($path, LEGACY_HTML_PAGES, true)) {
+        // GitHub Pages не запускает PHP-редиректы старых адресов.
+        write_out($outDir . '/' . $path . '.html', $html);
+    }
     $rendered++;
 }
 

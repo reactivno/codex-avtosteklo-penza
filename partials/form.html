@@ -1,36 +1,13 @@
-<form
-  class="form"
-  id="lead-form"
-  method="post"
-  action="{{_form_action}}"
-  novalidate
->
-  <label>
-    Имя
-    <input type="text" name="name" maxlength="100" autocomplete="name" />
-  </label>
-  <label>
-    Телефон
-    <input type="tel" name="phone" required maxlength="40" autocomplete="tel" />
-  </label>
-  <label>
-    Сообщение
-    <textarea name="message" maxlength="5000" rows="4"></textarea>
-  </label>
-
-  <label class="consent">
-    <input type="checkbox" name="consent" value="1" required />
-    <span>Согласен на обработку персональных данных</span>
-  </label>
-
-  <!-- ловушка для ботов: скрытое поле должно остаться пустым -->
-  <div class="honeypot" aria-hidden="true">
-    <label>
-      Сайт
-      <input type="text" name="website" tabindex="-1" autocomplete="off" />
-    </label>
+<form class="form-card" action="{{_form_action}}" method="post">
+  <h3>Запрос на подбор</h3>
+  <input type="hidden" name="form_type" value="selection">
+  <div class="fields">
+    <input name="brand" aria-label="Марка автомобиля" placeholder="Марка автомобиля" required maxlength="80">
+    <input name="model" aria-label="Модель автомобиля" placeholder="Модель автомобиля" required maxlength="80">
+    {{ include form-fields }}
   </div>
-
-  <button type="submit">Отправить</button>
-  <p class="form__status" id="lead-status" role="status"></p>
+  {{ include form-consent }}
+  <button class="btn" type="submit">Уточнить наличие и цену ↗</button>
+  <p class="form-hint">Уточним наличие и стоимость по указанному телефону.</p>
+  <div class="form-result" role="status"></div>
 </form>

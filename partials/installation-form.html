@@ -1,0 +1,12 @@
+<form class="form-card form-card--installation" action="{{_form_action}}" method="post">
+  <h3>Уточнить стоимость замены</h3>
+  <input type="hidden" name="form_type" value="installation">
+  <div class="fields">
+    <input name="brand" aria-label="Марка и модель" placeholder="Марка и модель" required maxlength="80">
+    {{ include form-fields }}
+  </div>
+  {{ include form-consent }}
+  <button class="btn" type="submit">Получить консультацию</button>
+  <p class="form-hint">Уточним стоимость и время установки по указанному телефону.</p>
+  <div class="form-result" role="status"></div>
+</form>

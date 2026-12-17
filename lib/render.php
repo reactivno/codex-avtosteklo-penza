@@ -37,6 +37,9 @@ function render_values(array $page): array
     $path = (string) ($page['path'] ?? HOME_PATH);
 
     $values = $page;
+    if (isset($values['body'])) {
+        $values['body'] = expand_partials((string) $values['body'], []);
+    }
     // _canonical приходит из сборки; запасной расчёт — для страниц без сборки.
     $values['_canonical'] ??= page_url($path);
     $values['_base'] = site_base();

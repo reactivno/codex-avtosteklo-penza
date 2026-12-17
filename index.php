@@ -125,6 +125,14 @@ if (PHP_SAPI === 'cli-server') {
 }
 
 $path = trim($path, '/');
+if (str_ends_with($path, '.html')) {
+    $legacyPage = substr($path, 0, -5);
+    if (in_array($legacyPage, LEGACY_HTML_PAGES, true)) {
+        $query = parse_url($requestUri, PHP_URL_QUERY);
+        $target = redirect_target($base, $legacyPage);
+        redirect_301($query === null ? $target : $target . '?' . $query);
+    }
+}
 if ($path === '' || $path === 'index.html') {
     $path = HOME_PATH;
 }
