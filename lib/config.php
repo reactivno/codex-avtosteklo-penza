@@ -16,6 +16,9 @@ const PARTIAL_DIR = ROOT_DIR . '/partials';
 // Главная страница живёт в строке CSV с path=home и в URL "/".
 const HOME_PATH = 'home';
 
+// Адреса со старого сайта, доступные также с расширением .html.
+const LEGACY_HTML_PAGES = ['installation', 'price', 'privacy'];
+
 // Служебные каталоги: наружу не отдаются. Apache закрывает их rewrite-ом,
 // роутер — этим списком, чтобы запрет работал и на php -S, где .htaccess не читается.
 const DENY_PREFIXES = ['cache', 'data', 'lib', 'scripts', 'templates', 'partials'];

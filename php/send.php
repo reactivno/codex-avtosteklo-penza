@@ -13,7 +13,11 @@ header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 
 const FORM_CONFIG = [
-    'required' => ['phone', 'consent'],        // без этих полей заявка не принимается
+    'required' => ['form_type', 'brand', 'year', 'glass', 'phone', 'consent'],
+    'forms' => [
+        'selection' => ['model'],
+        'installation' => [],
+    ],
     'email' => 'email',                        // поле с email; пустая строка — проверки нет
     'honeypot' => 'website',                   // поле-ловушка для ботов; пустая строка — выключено
     'max_length' => 5000,                      // предел длины одного поля
@@ -83,10 +87,25 @@ foreach ($_POST as $fieldName => $value) {
     $fields[$fieldName] = $value;
 }
 
-foreach (FORM_CONFIG['required'] as $requiredField) {
+$formType = $fields['form_type'] ?? '';
+if ($formType !== '' && !array_key_exists($formType, FORM_CONFIG['forms'])) {
+    $errors[] = 'Неизвестный тип заявки.';
+}
+$required = [...FORM_CONFIG['required'], ...(FORM_CONFIG['forms'][$formType] ?? [])];
+foreach ($required as $requiredField) {
     if (!isset($fields[$requiredField])) {
         $errors[] = 'Поле «' . $requiredField . '»: заполните.';
     }
+}
+
+if (isset($fields['consent']) && $fields['consent'] !== '1') {
+    $errors[] = 'Подтвердите согласие на обработку персональных данных.';
+}
+if (isset($fields['year']) && preg_match('/^[0-9]{4}$/D', $fields['year']) !== 1) {
+    $errors[] = 'Укажите год выпуска четырьмя цифрами.';
+}
+if (isset($fields['phone']) && preg_match('/^[+0-9 ()-]{10,20}$/D', $fields['phone']) !== 1) {
+    $errors[] = 'Укажите номер телефона.';
 }
 
 $emailField = FORM_CONFIG['email'];
